@@ -1,0 +1,96 @@
+/* Performance optimization: Use will-change sparingly */
+.expense-item {
+    transition: background-color 0.15s ease;
+}
+
+.expense-item:hover,
+.expense-item:active {
+    background-color: #f3f4f6;
+}
+
+/* Mobile-friendly touch targets (minimum 48x48px) */
+button,
+.touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation; /* Removes 300ms delay on mobile */
+}
+
+/* Improve form inputs for mobile */
+input[type="number"],
+input[type="text"],
+input[type="date"],
+select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    min-height: 44px;
+}
+
+/* Better mobile spacing */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Stack buttons vertically on mobile */
+    .mobile-stack {
+        flex-direction: column;
+    }
+
+    .mobile-stack > * {
+        width: 100%;
+    }
+
+    /* Improve expense item readability on mobile */
+    .expense-item {
+        padding: 1rem !important;
+    }
+
+    /* Better touch targets for action buttons */
+    .action-btn {
+        padding: 0.75rem !important;
+        min-width: 48px;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Optimize animations with GPU acceleration */
+@media (prefers-reduced-motion: no-preference) {
+    .smooth-transition {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+    }
+}
+
+/* Loading state to prevent layout shift */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Improve scrolling performance */
+.scroll-container {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+}
+
+/* Better focus states for accessibility and mobile */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}

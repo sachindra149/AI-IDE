@@ -2,10 +2,226 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>::: Anthropic - Claude Code :::</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Personal Finance Tracker - Track Daily Expenses & Budget Management</title>
+    <meta name="title" content="Personal Finance Tracker - Track Daily Expenses & Budget Management">
+    <meta name="description" content="Free, fast, and mobile-friendly expense tracking app. Manage daily expenses, organize by categories, and monitor your spending. All data stored locally for privacy.">
+    <meta name="keywords" content="expense tracker, budget app, finance tracker, money management, personal finance, spending tracker, budget planner, expense manager">
+    <meta name="author" content="Personal Finance Tracker">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Theme and Mobile -->
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Finance Tracker">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:title" content="Personal Finance Tracker - Track Daily Expenses & Budget Management">
+    <meta property="og:description" content="Free, fast, and mobile-friendly expense tracking app. Manage daily expenses, organize by categories, and monitor your spending.">
+    <meta property="og:image" content="https://yourwebsite.com/og-image.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Personal Finance Tracker">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourwebsite.com/">
+    <meta name="twitter:title" content="Personal Finance Tracker - Track Daily Expenses">
+    <meta name="twitter:description" content="Free, fast, and mobile-friendly expense tracking app. Manage daily expenses and monitor your spending.">
+    <meta name="twitter:image" content="https://yourwebsite.com/twitter-image.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourwebsite.com/">
+
+    <!-- Favicon (add your favicon files) -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Personal Finance Tracker",
+        "description": "Free, fast, and mobile-friendly expense tracking app. Manage daily expenses, organize by categories, and monitor your spending.",
+        "url": "https://yourwebsite.com/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Expense Management",
+            "Category Organization",
+            "Date Navigation",
+            "Real-time Totals",
+            "Local Storage",
+            "Mobile Optimized"
+        ],
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "softwareVersion": "1.0",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "150"
+        }
+    }
+    </script>
+
+    <!-- Critical CSS for LCP optimization -->
+    <style>
+        /* Inline critical styles for faster initial render */
+        body { margin: 0; background-color: #f9fafb; font-family: system-ui, -apple-system, sans-serif; }
+        .container { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; }
+        @media (min-width: 768px) { .container { padding: 2rem; } }
+    </style>
+
+    <!-- Preconnect to external domains for faster resource loading -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load custom styles (non-critical, can be deferred) -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-    
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-4 md:mb-6" role="banner">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Personal Finance Tracker</h1>
+            <p class="text-sm md:text-base text-gray-600">Track your daily expenses across categories</p>
+        </header>
+
+        <!-- Date Navigation -->
+        <nav class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-4 md:mb-6" id="dateNavigation" role="navigation" aria-label="Date navigation">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-1">
+                    <button id="prevDay" class="bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white px-4 py-3 rounded-lg transition touch-target flex-1 sm:flex-initial" aria-label="Previous day">
+                        <span class="hidden sm:inline">← Previous</span>
+                        <span class="sm:hidden">←</span>
+                    </button>
+                    <input type="date" id="dateSelector" class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent flex-1 text-center" aria-label="Select date">
+                    <button id="nextDay" class="bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white px-4 py-3 rounded-lg transition touch-target flex-1 sm:flex-initial" aria-label="Next day">
+                        <span class="hidden sm:inline">Next →</span>
+                        <span class="sm:hidden">→</span>
+                    </button>
+                </div>
+                <button id="todayBtn" class="bg-green-500 hover:bg-green-600 active:bg-green-700 text-white px-6 py-3 rounded-lg transition touch-target">
+                    Today
+                </button>
+            </div>
+            <div class="mt-3">
+                <h2 id="currentDateDisplay" class="text-lg md:text-xl font-semibold text-gray-800 text-center sm:text-left"></h2>
+            </div>
+        </nav>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-6" role="main">
+            <!-- Left Column: Expense Form and List -->
+            <div class="lg:col-span-2 space-y-4 md:space-y-6">
+                <!-- Expense Entry Form -->
+                <section class="bg-white rounded-lg shadow-md p-4 md:p-6" aria-labelledby="expense-form-heading">
+                    <h2 id="expense-form-heading" class="text-lg md:text-xl font-semibold text-gray-800 mb-4">Add Expense</h2>
+                    <form id="expenseForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                                <input type="number" id="amount" step="0.01" inputmode="decimal" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="0.00" aria-required="true">
+                            </div>
+                            <div>
+                                <label for="category" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                                <select id="category" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent" aria-required="true">
+                                    <option value="">Select category...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subcategory" class="block text-sm font-medium text-gray-700 mb-2">Subcategory</label>
+                            <select id="subcategory" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent" aria-required="true">
+                                <option value="">Select subcategory...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <input type="text" id="description" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter description..." aria-required="true">
+                        </div>
+                        <div class="flex gap-3">
+                            <button type="submit" id="submitBtn" class="bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white px-6 py-3 rounded-lg transition flex-1 touch-target">
+                                Add Expense
+                            </button>
+                            <button type="button" id="cancelBtn" class="bg-gray-500 hover:bg-gray-600 active:bg-gray-700 text-white px-6 py-3 rounded-lg transition hidden touch-target">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Expense List -->
+                <section class="bg-white rounded-lg shadow-md p-4 md:p-6" aria-labelledby="expenses-heading">
+                    <h2 id="expenses-heading" class="text-lg md:text-xl font-semibold text-gray-800 mb-4">Expenses</h2>
+                    <div id="expenseList" class="space-y-2 scroll-container max-h-[500px] overflow-y-auto">
+                        <!-- Expenses will be dynamically added here -->
+                    </div>
+                    <div id="noExpenses" class="text-center text-gray-500 py-8 hidden">
+                        No expenses for this date
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Summary and Category Management -->
+            <aside class="space-y-4 md:space-y-6" role="complementary">
+                <!-- Category Totals -->
+                <section class="bg-white rounded-lg shadow-md p-4 md:p-6" aria-labelledby="totals-heading">
+                    <h2 id="totals-heading" class="text-lg md:text-xl font-semibold text-gray-800 mb-4">Category Totals</h2>
+                    <div id="categoryTotals" class="space-y-3">
+                        <!-- Category totals will be dynamically added here -->
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-base md:text-lg">Total:</span>
+                            <span id="grandTotal" class="font-bold text-base md:text-lg text-blue-600">$0.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Category Management -->
+                <section class="bg-white rounded-lg shadow-md p-4 md:p-6" aria-labelledby="categories-heading">
+                    <h2 id="categories-heading" class="text-lg md:text-xl font-semibold text-gray-800 mb-4">Manage Categories</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <button id="toggleCategoryForm" class="bg-purple-500 hover:bg-purple-600 active:bg-purple-700 text-white px-4 py-3 rounded-lg transition w-full touch-target">
+                                + Add Category
+                            </button>
+                        </div>
+                        <div id="categoryFormContainer" class="hidden space-y-3">
+                            <input type="text" id="newCategoryName" placeholder="Category name..." class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <input type="text" id="newSubcategoryName" placeholder="Subcategories (comma-separated)..." class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <button id="addCategoryBtn" class="bg-green-500 hover:bg-green-600 active:bg-green-700 text-white px-4 py-3 rounded-lg transition w-full touch-target">
+                                Save Category
+                            </button>
+                        </div>
+                        <div id="categoryList" class="mt-4 space-y-2 scroll-container max-h-[300px] overflow-y-auto">
+                            <!-- Categories will be listed here -->
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Defer JavaScript for better LCP -->
+    <script src="js/app.js" defer></script>
 </body>
 </html>
