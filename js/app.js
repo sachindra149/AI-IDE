@@ -384,7 +384,7 @@ function updateExpenseList() {
             <div class="flex justify-between items-start">
                 <div class="flex-1">
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="font-semibold text-lg text-gray-800">$${expense.amount.toFixed(2)}</span>
+                        <span class="font-semibold text-lg text-gray-800">₹${expense.amount.toFixed(2)}</span>
                         <span class="text-sm text-gray-500">•</span>
                         <span class="text-sm font-medium text-blue-600">${escapeHtml(expense.category)}</span>
                     </div>
@@ -443,7 +443,7 @@ function updateCategoryTotals() {
                 div.className = 'flex justify-between items-center py-2 border-b border-gray-100';
                 div.innerHTML = `
                     <span class="text-sm font-medium text-gray-700">${escapeHtml(category)}</span>
-                    <span class="text-sm font-semibold text-gray-800">$${total.toFixed(2)}</span>
+                    <span class="text-sm font-semibold text-gray-800">₹${total.toFixed(2)}</span>
                 `;
                 fragment.appendChild(div);
             });
@@ -452,7 +452,7 @@ function updateCategoryTotals() {
         categoryTotalsDiv.appendChild(fragment);
     }
 
-    document.getElementById('grandTotal').textContent = `$${grandTotal.toFixed(2)}`;
+    document.getElementById('grandTotal').textContent = `₹${grandTotal.toFixed(2)}`;
 }
 
 function updateCategoryList() {
@@ -469,8 +469,10 @@ function updateCategoryList() {
             div.innerHTML = `
                 <div class="flex justify-between items-start mb-2">
                     <span class="font-medium text-gray-800">${escapeHtml(category)}</span>
-                    <button data-action="delete-category" data-category="${escapeHtml(category)}" class="text-red-500 hover:text-red-700 text-sm touch-target">
-                        Delete
+                    <button data-action="delete-category" data-category="${escapeHtml(category)}" class="text-red-500 hover:text-red-700 touch-target p-1" aria-label="Delete category" title="Delete ${escapeHtml(category)}">
+                        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
                     </button>
                 </div>
                 <div class="text-xs text-gray-600">
